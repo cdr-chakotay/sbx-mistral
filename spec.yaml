@@ -22,9 +22,6 @@ commands:
       description: Install Vibe CLI
 
 environment:
-  variables:
-    no_proxy: localhost,127.0.0.1,::1,gateway.docker.internal
-    NO_PROXY: localhost,127.0.0.1,::1,gateway.docker.internal
   proxyManaged:
     - MISTRAL_API_KEY
 
