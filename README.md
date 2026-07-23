@@ -22,9 +22,9 @@ Note: Docker Desktop is not required to use sandboxes.
 
 ### Register Mistral Vibe API Token
 
-1. Go to [Mistral AI Console](https://console.mistral.ai/) and sign in
-2. Find the API Keys section in your account
-3. Create a new API key and copy it
+1. Go to [Mistral AI Console](https://console.mistral.ai/) and sign in.
+2. Find the API Keys section in your account or go to [Extensions](https://chat.mistral.ai/code/extensions).
+3. Create a new API key and copy it.
 4. Store it in your system's keychain by running the command below and typing in the token, when being asked for. This has the benefit of your container never seeing the API Token. (Token is inserted through a proxy running on your machine.)
    ```bash
    sbx secret set -g mistral
