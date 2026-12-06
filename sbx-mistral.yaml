@@ -1,0 +1,57 @@
+# syntax=docker/sandbox-kit:3
+# Project: sbx-mistral
+# File: sbx-mistral.yaml
+# Author: Florian Künzig
+# License: MIT
+
+schemaVersion: '3'
+kind: workload
+displayName: Mistral Vibe
+description: Mistral Vibe CLI sandboxed with Docker SBX
+
+capabilities:
+# Run as the image's agent user: the host launches the Vibe agent under it inside the sandbox.
+  - type: com.docker.sandbox/sbx@1
+
+# Allow HTTPS access to the Mistral hosts the agent needs; the wildcard covers any other mistral.ai subdomain.
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - api.mistral.ai:443
+          - console.mistral.ai:443
+          - chat.mistral.ai:443
+          - "*.mistral.ai:443"
+
+# Inject the API key into the agent's requests.
+  - type: com.docker.sandbox/credential@1
+    description: Mistral API access
+    config:
+      service: mistral
+      phase: runtime
+      apiKey:
+        name: MISTRAL_API_KEY
+        proxyManaged: true
+        inject:
+          - domain: api.mistral.ai
+            header: Authorization
+            format: "Bearer %s"
+          - domain: console.mistral.ai
+            header: Authorization
+            format: "Bearer %s"
+          - domain: chat.mistral.ai
+            header: Authorization
+            format: "Bearer %s"
+
+# Headless commands. They are appended to the entrypoint of the sandbox if used.
+  - type: com.docker.sandbox/agent-sessions@1
+    config:
+      continue: ["--continue"]
+      prompt: ["-p", "{{.Prompt}}"]
+      resume: ["--resume", "{{.SessionID}}"]
+
+# Ship the kit-level agent instructions; the runtime reads in the provided file and makes it available to the AI-Agent.
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      filename: AGENTS.md
+      contentFile: ./agents-template.md
