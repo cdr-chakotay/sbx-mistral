@@ -7,7 +7,7 @@ FROM docker/sandbox-templates:shell-docker
 
 USER agent
 
-RUN curl -LsSf https://mistral.ai/vibe/install.sh | bash
+RUN curl -LsSf https://mistral.ai/vibe/install.sh -o /tmp/vibe-install.sh && bash /tmp/vibe-install.sh && rm /tmp/vibe-install.sh
 
 ENV PATH=/home/agent/.local/bin:${PATH} \
     VIBE_ENABLE_TELEMETRY=false \
